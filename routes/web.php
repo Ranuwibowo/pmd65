@@ -22,9 +22,12 @@ Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 Route::resource('students', MahasiswaController::class)->middleware('auth');
 
 Route::get('dashboard', function () {
-    return view('dashboard');
-})->middleware('auth');
+    return view('components.dashboard');
+})->middleware('auth')->name('dashboard'); 
 Route::get('user', function () {
     return view('user');
 })->middleware('auth');
 
+Route::get('admin/soal', function () {
+    return view('admin.soal');
+})->middleware('auth')->name('admin.soal');
