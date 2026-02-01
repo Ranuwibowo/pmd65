@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,18 +8,14 @@
     @vite('resources/css/app.css')
 </head>
 <body>
+
     <div>
         @include('includes.navbar')
         
-        <main>
+        <div class="sm:ml-64 p-4 pt-20">
             @yield('content')
-        </main>
-
-        @auth
-            <a href="{{ route('logout') }}">logout</a>
-        @else
-            @endauth
+        </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
 </body>
 </html>
-

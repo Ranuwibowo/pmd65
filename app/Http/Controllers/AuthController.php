@@ -28,7 +28,7 @@ if (Auth::attempt($credentials)) {
         $user = Auth::user();
 
         if ($user->role === 'admin') {
-            return redirect()->intended('dashboard')
+            return redirect()->intended('admin')
                 ->with('success', 'Selamat datang Admin!');
         } 
         

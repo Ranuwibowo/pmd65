@@ -6,6 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>BOMM</title>
     <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+    @vite('resources/css/app.css')
+
 </head>
 <body>
 
@@ -17,4 +19,6 @@
 @yield('content')
     {{ $slot }}
 </body>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
 </html>
