@@ -2,8 +2,9 @@
 @extends('components.admin')
 
 @section('content')
-    <h1>Halaman Soal Admin</h1>
-    <p>Page manipulasi data MABA CRUD</p>
-    
+<div class="ml-64">
+    <h1>skiiibiiiddiiiii</h1>
+    <p>asssssssssss</p>
+</div>
     {{-- Tambahkan tabel atau konten admin lainnya --}}
 @endsection

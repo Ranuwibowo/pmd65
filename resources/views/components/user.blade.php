@@ -11,10 +11,20 @@
 
     <div>
         @include('includes.navbar')
-        
-        <div class="sm:ml-64 p-4 pt-20">
-            @yield('content')
-        </div>
+        <div class="mt-20 p-4 mb-12">
+            {{-- logika alert --}}
+            @if(session('step1'))
+            <div class="">
+                {{session('step1')}}
+            </div>
+            @elseif(session('error'))
+            <div class="">
+                {{session('error')}}
+            </div>
+            @endif
+            {{-- contents --}}
+            </div>
+         @yield('content')
     </div>
     <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
 </body>

@@ -12,23 +12,21 @@ return new class extends Migration
 public function up(): void
 {
     Schema::create('Mahasiswa', function (Blueprint $table) {
-        $table->id();
-        $table->string('username')->unique();
-        $table->string('email')->unique();
+        $table->foreignId('user_id')->primary()->constrained('users')->cascadeOnDelete();
+        $table->string('nama');
+        $table->date('tanggal_lahir');
+        $table->text('alamat');
         $table->enum('jurusan', [
-            'Informatika', 
-            'Sistem Informasi', 
-            'Teknologi Informasi', 
+            'Informatika',
+            'Sistem Informasi',
+            'Teknologi Informasi',
             'Teknik Komputer'
         ]);
-        $table->string('password');
+        $table->string('no_ujian');
         $table->timestamps();
     });
-}
+} 
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('mahasiswa');

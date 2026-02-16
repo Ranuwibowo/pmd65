@@ -5,6 +5,7 @@ use Illuminate\view\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+
 class AuthController extends Controller
 {
     public function showLoginForm(): View
@@ -21,19 +22,19 @@ class AuthController extends Controller
 
         $credentials = $request->only('email', 'password');
 
-if (Auth::attempt($credentials)) {
-        $request->session()->regenerate(); // Keamanan tambahan untuk session
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate(); // Keamanan tambahan untuk session
 
         // Logika pengalihan berdasarkan role
-        $user = Auth::user();
+            $user = Auth::user();
 
         if ($user->role === 'admin') {
-            return redirect()->intended('admin')
+            return redirect()->intended('admin/dashboard')
                 ->with('success', 'Selamat datang Admin!');
-        } 
-        
+        }
+
         if ($user->role === 'user') {
-            return redirect()->intended('user') // Ganti sesuai route halaman user kamu
+            return redirect()->intended('users/mahasiswa')
                 ->with('success', 'Login Berhasil!');
         }
 

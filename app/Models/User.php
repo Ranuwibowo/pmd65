@@ -9,6 +9,11 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
+    public function mahasiswa()
+{
+    // User memiliki satu mahasiswa
+    return $this->hasOne(Mahasiswa::class, 'user_id');
+}
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
@@ -18,7 +23,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'username',
         'email',
         'password',
         'role',
@@ -46,4 +51,5 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
 }

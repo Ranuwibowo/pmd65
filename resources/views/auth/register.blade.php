@@ -5,9 +5,9 @@
 <div>
     <form method="POST" action="{{ route('register.process') }}">
         @csrf
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" value="{{old('name')}}" >
-        @error('name')
+        <label for="username">username:</label>
+        <input type="text" id="username" name="username" value="{{old('username')}}" >
+        @error('username')
             <div style="color: red;">{{ $message }}</div>
         @enderror
         <br>

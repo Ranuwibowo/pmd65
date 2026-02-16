@@ -4,69 +4,42 @@ namespace App\Http\Controllers;
 
 use App\Models\Mahasiswa;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class MahasiswaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function storeFrom(Request $request)
     {
-        //
+        // Validasi input
+        $validated = $request->validate([
+            'nama' => 'required|string|max:255',
+            'tanggal_lahir' => 'required|date',
+            'alamat' => 'required|string',
+            'jurusan' => 'required|in:Informatika,Sistem Informasi,Teknologi Informasi,Teknik Komputer',
+        ]);
+        //masukin data bedasarkan useri_id
+        $validated['user_id'] = Auth::user()->id;
+        // buat nomor ujian Unique
+        $validated['no_ujian'] = Mahasiswa::generateNoUjian();
+        // Simpan ke database
+        Mahasiswa::create($validated);
+
+        return redirect()->route('users.mahasiswa')->with('step1', 'Data berhasil disimpan!');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function stepper()
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-public function store(Request $request)
-{
-    $validated = $request->validate([
-        'nim' => 'required|unique:students,nim',
-        'nama' => 'required|string|max:255',
-        'email' => 'required|email|unique:students,email',
-        'jurusan' => 'required|in:Informatika,Sistem Informasi,Teknologi Informasi,Teknik Komputer',
-    ]);
-    Mahasiswa::create($validated);
-    return redirect()->route('students.index')->with('success', 'Data mahasiswa berhasil ditambahkan!');
-}
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Mahasiswa $mahasiswa)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Mahasiswa $mahasiswa)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Mahasiswa $mahasiswa)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Mahasiswa $mahasiswa)
-    {
-        //
+        // STEP 1
+        $step1 = Mahasiswa::where('user_id', Auth::user()->id)->first();
+        // STEP 2
+        $step2 = null;
+        // Menampilkan no_ujian
+        $noUjian = $step1 ? $step1->no_ujian : "data lu belum punya kocak";
+        // Menentukan status tiap langkah
+        $status = [
+            'step1_completed' => !is_null($step1),
+            'step2_completed' => !is_null($step2)
+        ];
+        return view('users.mahasiswa', compact('status','noUjian'));
     }
 }
