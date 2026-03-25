@@ -1,0 +1,6 @@
+1. tampilin soal dulu di file soal
+2. buat sistem menghitung nilai(ControllerUjian)
+3. sistem waktu(ControllerUjian)
+4.
+
+factory untuk DB dummy
