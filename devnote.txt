@@ -1,6 +1,6 @@
-1. tampilin soal dulu di file soal
-2. buat sistem menghitung nilai(ControllerUjian)
-3. sistem waktu(ControllerUjian)
-4.
+1. bikin stepper baru
+2. manipulasi di admin
+3. buat passing grade
+4.buat page untuk verivikasi 
 
 factory untuk DB dummy

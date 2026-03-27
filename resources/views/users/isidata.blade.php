@@ -11,7 +11,7 @@
 
         <div class="mb-4">
             <label for="asal_sekolah" class="block text-gray-700 font-medium mb-2">Asal Sekolah </label>
-            <input type="text" name="asal_sekolah" id="asal_sekolah" class="w-full border border-gray-300 p-2 rounded" required>
+            <input type="text" placeholder="{{old('asal_sekolah')}}" name="asal_sekolah" id="asal_sekolah" class="w-full border border-gray-300 p-2 rounded" required>
         </div>
         <div class="mb-4">
             <label for="nomor_hp" class="block text-gray-700 font-medium mb-2">Nomor Hp</label>

@@ -29,6 +29,7 @@
                         <button type="button" class="w-full bg-gray-400 text-white py-2 px-4 rounded cursor-not-allowed" disabled>
                             Sudah Dikerjakan
                         </button>
+                    {{-- @elseif () --}}
                     @else
                         <form method="POST" action="{{ route('users.ujian.start') }}">
                             @csrf
