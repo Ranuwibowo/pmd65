@@ -125,7 +125,6 @@ class UjianController extends Controller
         }
         $hasil->status = 'selesai';
 
-        // if($hasil-> ! nilai_pu)
     }
 
     private function isKategoriDone(HasilUjian $hasil, $kategoriId)

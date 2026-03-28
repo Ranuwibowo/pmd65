@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 use Illuminate\view\View;
 use Illuminate\Http\Request;
+use App\Models\Mahasiswa;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 
 class AuthController extends Controller
@@ -44,6 +46,37 @@ class AuthController extends Controller
 
     return back()->withInput()
         ->with('error', 'Invalid credentials. Please try again.');
+    }
+
+
+        public function login_ujian(Request $request)
+    {
+        $request->validate([
+            'no_ujian' => 'required|string',
+            'password' => 'required|string',
+        ]);
+
+        $mahasiswa = Mahasiswa::where('no_ujian', $request->input('no_ujian'))->first();
+
+        if (! $mahasiswa) {
+            return back()->withInput()->with('error', 'Nomor ujian tidak ditemukan.');
+        }
+
+        $user = $mahasiswa->users;
+
+        if (! $user || ! Hash::check($request->input('password'), $user->password)) {
+            return back()->withInput()->with('error', 'Kredensial tidak valid. Silakan coba lagi.');
+        }
+
+
+        Auth::login($user);
+        $request->session()->regenerate();
+        session(['auth_ujian_session' => true]);
+
+
+        session(['auth_ujian_session' => true]);
+        return redirect()->route('users.ujian')
+            ->with('success', 'Login Berhasil!');
     }
 
     public function logout()

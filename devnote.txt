@@ -1,6 +1,5 @@
 1. bikin stepper baru
 2. manipulasi di admin
 3. buat passing grade
-4.buat page untuk verivikasi 
-
+4.make sec auth for ujian 
 factory untuk DB dummy

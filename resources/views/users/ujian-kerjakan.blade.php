@@ -41,14 +41,14 @@
                 </div>
 
                 <div class="mt-8 flex justify-between">
-                    <button type="button" id="submitBtn" class="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors">
+                    <button type="submit" id="submitBtn" class="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors">
                         Selesai & Simpan Hasil
                     </button>
                 </div>
             </form>
         </div>
     </div>
-</div>
 
+</div>
 
 @endsection

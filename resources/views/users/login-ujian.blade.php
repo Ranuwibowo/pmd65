@@ -8,7 +8,7 @@
         <div class="text-center mb-8">
             <h1 class="text-2xl font-bold text-gray-800 mb-2">Selamat Datang</h1>
             <p class="text-gray-500 text-sm">Berdoa serta jujur dalam pengerjaan </p>
-        <div class="text-blue-700 bg-blue-100 p-3 rounded">Nomor ujian Anda: <strong>{{auth()->user()->mahasiswa->no_ujian ?? 'kesian deh lohh'}}</strong></div>
+            <div class="text-blue-700 bg-blue-100 p-3 rounded">Nomor ujian Anda: <strong>{{Auth::user()->mahasiswa->no_ujian }}</strong></div>
 
         </div>
 
@@ -22,6 +22,9 @@
             @if(session('error'))
                 <div class="text-red-700 bg-red-100 p-3 rounded">{{ session('error') }}</div>
             @endif
+            @if(session('no_ujian'))
+            @endif
+
             <!-- No Ujian Field -->
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Nomor Ujian</label>
@@ -59,6 +62,17 @@
                         <div style="color: red;">{{ $message }}</div>
                     @enderror
             </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+
+                </div>
+                <a href="#" class="text-sm text-blue-600 hover:text-blue-800 hover:underline">
+                    Lupa password?
+                </a>
+            </div>
+
             <!-- Tombol Login -->
             <button
                 type="submit"

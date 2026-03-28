@@ -1,7 +1,7 @@
 @extends('components.user')
 
 @section('content')
-    <div id="stepper" class="grid md:grid-cols-3 gap-4">
+    <div id="stepper" class="grid md:grid-cols-3 gap-4 mt-100">
 
         {{-- STEP 1: Verifikasi Data --}}
         <div class="step-card p-4 rounded-base border bg-white shadow-sm flex items-start gap-3 {{ $status['step1_completed'] ? 'opacity-50 pointer-events-none' : '' }}">
@@ -31,7 +31,7 @@
             <div class="px-4 py-2 border-b bg-neutral-50">
     <p class="text-sm font-medium text-neutral-600">Nomor Ujian : {{ $noUjian }}</p>
 </div>
-                <a href="{{ route('users.ujian')}}" class="bg-green-600 text-white px-3 py-1 rounded text-sm">Jalankan</a>
+                <a href="{{ route('users.ujian.login') }}" class="bg-green-600 text-white px-3 py-1 rounded text-sm">Jalankan</a>
             @else
                 <span class="text-red-600 text-sm p-3">Terkunci</span>
             @endif

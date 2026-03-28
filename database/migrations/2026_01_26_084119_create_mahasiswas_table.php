@@ -13,7 +13,8 @@ public function up(): void
 {
     Schema::create('Mahasiswa', function (Blueprint $table) {
         $table->foreignId('user_id')->primary()->constrained('users')->cascadeOnDelete();
-        $table->string('nama');
+        $table->string('asal_sekolah');
+        $table->string('nomor_hp');
         $table->date('tanggal_lahir');
         $table->text('alamat');
         $table->enum('jurusan', [
@@ -25,7 +26,7 @@ public function up(): void
         $table->string('no_ujian');
         $table->timestamps();
     });
-} 
+}
 
     public function down(): void
     {

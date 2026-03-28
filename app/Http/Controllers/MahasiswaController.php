@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\user;
 
+use App\Http\Controllers\Controller;
 use App\Models\Mahasiswa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,9 +13,10 @@ class MahasiswaController extends Controller
     {
         // Validasi input
         $validated = $request->validate([
-            'nama' => 'required|string|max:255',
+            'asal_sekolah' => 'required|string|max:255',
             'tanggal_lahir' => 'required|date',
-            'alamat' => 'required|string',
+            'nomor_hp' => 'required|string|max:12',
+            'alamat' => 'required|string|max:255',
             'jurusan' => 'required|in:Informatika,Sistem Informasi,Teknologi Informasi,Teknik Komputer',
         ]);
         //masukin data bedasarkan useri_id
@@ -22,9 +24,18 @@ class MahasiswaController extends Controller
         // buat nomor ujian Unique
         $validated['no_ujian'] = Mahasiswa::generateNoUjian();
         // Simpan ke database
-        Mahasiswa::create($validated);
+        $mahasiswa = Mahasiswa::create($validated);
 
-        return redirect()->route('users.mahasiswa')->with('step1', 'Data berhasil disimpan!');
+        // Setelah data disimpan, pastikan user login ulang menggunakan No. Ujian + password
+        $noUjian = $mahasiswa->no_ujian;
+
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('users.ujian.login')
+            ->with('success', 'Data berhasil disimpan. Silakan login untuk mengerjakan ujian.')
+            ->with('no_ujian', $noUjian);
     }
 
     public function stepper()
