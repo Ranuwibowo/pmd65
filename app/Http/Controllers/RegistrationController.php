@@ -19,12 +19,14 @@ class RegistrationController extends Controller
         // validasi input
         $request->validate([
             'username' => 'required|min:3|max:255',
+            'nama_lengkap' => 'required|min:3|max:255',
             'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|max:255|confirmed',
         ]);
 
         $user = User::create([
             'username' => $request->input('username'),
+            'nama_lengkap' => $request->input('nama_lengkap'),
             'email' => $request->input('email'),
             'password' => Hash::make($request->input('password'))
         ]);

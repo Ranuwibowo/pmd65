@@ -1,5 +1,5 @@
-1. bikin stepper baru
-2. manipulasi di admin
+1. Bersihin CODE
+2. Cek git Sbranch
 3. buat passing grade
-4.make sec auth for ujian 
+4.make sec auth for ujian
 factory untuk DB dummy

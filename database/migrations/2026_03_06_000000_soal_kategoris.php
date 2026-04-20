@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nama_kategori');
             $table->text('deskripsi')->nullable();
-            $table->integer('durasi_menit')->default(30);
+            $table->integer('durasi_menit')->default(20);
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

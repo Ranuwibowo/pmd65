@@ -110,7 +110,16 @@ class UjianController extends Controller
         // Clear session
         session()->forget(['ujian_kategori_id', 'ujian_soals', 'ujian_start_time', 'ujian_durasi']);
 
+        if ($this->hasCompletedAllCategories($hasil)) {
+            return redirect()->route('users.mahasiswa')->with('success', "Selamat! Anda telah menyelesaikan ketiga subtest. Silakan cek halaman pendaftaran.");
+        }
+
         return redirect()->route('users.ujian')->with('success', "Subtest '{$kategori->nama_kategori}' selesai.");
+    }
+
+    private function hasCompletedAllCategories(HasilUjian $hasil): bool
+    {
+        return $hasil->nilai_pu !== null && $hasil->nilai_pk !== null && $hasil->nilai_lbing !== null;
     }
 
     private function updateNilaiKategori(HasilUjian $hasil, $kategoriId, $skor)

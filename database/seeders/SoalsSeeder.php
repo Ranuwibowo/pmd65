@@ -15,7 +15,7 @@ class SoalsSeeder extends Seeder
         {
             $faker = \Faker\Factory::create('id_ID');
 
-            for ($i = 0; $i < 20; $i++) {
+            for ($i = 0; $i < 10; $i++) {
                 Soal::create([
                     'soal_kategori_id' => rand(1, 3), // Acak kategori PU, PK, atau LBing
                     'soal' => $faker->sentence(15) . '?',
@@ -23,7 +23,7 @@ class SoalsSeeder extends Seeder
                     'jawaban_b' => $faker->word(),
                     'jawaban_c' => $faker->word(),
                     'jawaban_d' => $faker->word(),
-                    'jawaban_benar' => collect(['a', 'b', 'c', 'd'])->random(),
+                    'jawaban_benar' => 'a',
                 ]);
             }
         }

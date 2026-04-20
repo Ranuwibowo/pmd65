@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
 use Illuminate\view\View;
 use Illuminate\Http\Request;
 use App\Models\Mahasiswa;
@@ -15,7 +17,7 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $request)
+    public function login(Request $request,)
     {
         $request->validate([
             'email' => 'required|email',
@@ -30,6 +32,11 @@ class AuthController extends Controller
         // Logika pengalihan berdasarkan role
             $user = Auth::user();
 
+        if ($user->mahasiswa->exists()) {
+            return redirect('/')
+                ->with('error', 'anda Sudah terdaftar menjadi mahasiswa!');
+        }
+
         if ($user->role === 'admin') {
             return redirect()->intended('admin/dashboard')
                 ->with('success', 'Selamat datang Admin!');
@@ -39,7 +46,6 @@ class AuthController extends Controller
             return redirect()->intended('users/mahasiswa')
                 ->with('success', 'Login Berhasil!');
         }
-
         // Default jika role tidak terdefinisi
         return redirect('/');
     }

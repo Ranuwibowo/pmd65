@@ -11,18 +11,7 @@
 
     <div>
         @include('includes.navbar')
-        {{-- <div class="mt-20 p-4 mb-12">
-            logika alert --}}
-            {{-- @if(session('step1'))
-            <div class="">
-                {{session('step1')}}
-            </div>
-            @elseif(session('error'))
-            <div class="">
-                {{session('error')}}
-            </div>
-            @endif
-            </div> --}}
+
          @yield('content')
     </div>
 

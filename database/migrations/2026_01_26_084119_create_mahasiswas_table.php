@@ -24,12 +24,13 @@ public function up(): void
             'Teknik Komputer'
         ]);
         $table->string('no_ujian');
+        $table->string('nim')->nullable()->unique();
         $table->timestamps();
     });
 }
 
     public function down(): void
     {
-        Schema::dropIfExists('mahasiswa');
+        Schema::dropIfExists('Mahasiswa');
     }
 };

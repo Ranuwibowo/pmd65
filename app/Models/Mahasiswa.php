@@ -8,7 +8,7 @@ use phpDocumentor\Reflection\DocBlock\Tags\Uses;
 class Mahasiswa extends Model
 {
 
-    protected $fillable = ['user_id','nomor_hp','asal_sekolah', 'tanggal_lahir', 'alamat', 'jurusan', 'no_ujian'];
+    protected $fillable = ['user_id','nomor_hp','asal_sekolah', 'tanggal_lahir', 'alamat', 'jurusan', 'no_ujian', 'nim'];
     protected $table = 'Mahasiswa';
     protected $casts = [
         'tanggal_lahir' => 'date',

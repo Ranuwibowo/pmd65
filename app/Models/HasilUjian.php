@@ -31,7 +31,11 @@ class HasilUjian extends Model
     protected static function booted()
     {
         static::saving(function ($model) {
-            // Logika rata-rata otomatis
+            if ($model->nilai_pu === null || $model->nilai_pk === null || $model->nilai_lbing === null) {
+                $model->nilai_akhir = null;
+                return;
+            }
+
             $total = $model->nilai_pu + $model->nilai_pk + $model->nilai_lbing;
             $model->nilai_akhir = $total / 3;
         });

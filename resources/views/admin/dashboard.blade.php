@@ -69,7 +69,6 @@
                 </div>
                 <div class="flex gap-3">
                     <button class="text-sm font-bold text-blue-600 bg-blue-50 px-4 py-2 rounded-xl hover:bg-blue-100 transition">Lihat Semua</button>
-                    <button class="text-sm font-bold text-gray-600 bg-gray-50 px-4 py-2 rounded-xl hover:bg-gray-100 transition">Export CSV</button>
                 </div>
             </div>
 

@@ -1,56 +1,110 @@
 @extends('components.user')
 
 @section('content')
-    <div id="stepper" class="grid md:grid-cols-3 gap-4 mt-100">
+    @php
+        use App\Enums\RegistrationStatus;
+    @endphp
 
-        {{-- STEP 1: Verifikasi Data --}}
-        <div class="step-card p-4 rounded-base border bg-white shadow-sm flex items-start gap-3 {{ $status['step1_completed'] ? 'opacity-50 pointer-events-none' : '' }}">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold {{ $status['step1_completed'] ? 'bg-green-100 text-green-600' : 'ring-2 ring-green-500' }}">1</div>
-            <div class="flex-1">
-                <h3 class="font-semibold">Verifikasi Data</h3>
-                <p class="text-sm text-neutral-500">Proses verifikasi identitas.</p>
+    <div class="max-w-5xl mx-auto py-10 px-4">
+        <div class="mb-6">
+            <h1 class="text-3xl font-semibold">Pendaftaran Mahasiswa Baru</h1>
+            <p class="text-gray-600 mt-2">Ikuti alur pendaftaran dari data diri, hasil ujian, sampai verifikasi final.</p>
+        </div>
+
+        <div class="grid gap-4 lg:grid-cols-3">
+            <div class="rounded-xl border bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 font-semibold">1</div>
+                    <div>
+                        <h2 class="font-semibold">Data Diri</h2>
+                        <p class="text-sm text-gray-500">Lengkapi data pribadi dan dapatkan nomor ujian.</p>
+                    </div>
+                </div>
+                @if($mahasiswa)
+                    <p class="text-sm text-green-700">Data sudah disimpan.</p>
+                    <p class="mt-3 text-sm text-gray-600">Nomor Ujian: <strong>{{ $mahasiswa->no_ujian }}</strong></p>
+                    <div class="mt-4">
+                        <a href="{{ route('users.registration.personal-data') }}" class="inline-flex items-center rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Perbarui Data</a>
+                    </div>
+                @else
+                    <a href="{{ route('users.registration.personal-data') }}" class="inline-flex items-center rounded bg-green-600 px-4 py-2 text-white hover:bg-green-700">Isi Data Diri</a>
+                @endif
             </div>
-            @if(!$status['step1_completed'])
-                <a href="{{ route('users.isidata') }}" class="bg-green-600 text-white px-3 py-1 rounded text-sm">Jalankan</a>
-            @else
-                <span class="text-green-600 text-sm p-3">Selesai</span>
+
+            <divz class="rounded-xl border bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 font-semibold">2</div>
+                    <div>
+                        <h2 class="font-semibold">Hasil Ujian</h2>
+                        <p class="text-sm text-gray-500">Lihat status pendaftaran dari nilai ujian Anda.</p>
+                    </div>
+                </div>
+                @if($hasilUjian)
+                    <p class="text-sm text-gray-800">Nilai Akhir: <strong>{{ $hasilUjian->nilai_akhir ?? 'Belum tersedia' }}</strong></p>
+                    <p class="mt-2 text-sm text-gray-600">Status: <strong>{{ $registrationStatus->value }}</strong></p>
+                    <div class="mt-4">
+                        <a href="{{ route('users.registration.result') }}" class="inline-flex items-center rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Lihat Detail Hasil</a>
+                    </div>
+                @else
+                    <p class="text-sm text-gray-600">Belum ada data hasil ujian.</p>
+                    <div class="mt-4">
+                        <a href="{{ route('users.ujian.login') }}" class="inline-flex items-center rounded bg-green-600 px-4 py-2 text-white hover:bg-green-700">Mulai Ujian</a>
+                    </div>
+                @endif
+            </divz>
+
+            @if($registrationStatus === RegistrationStatus::LOLOS)
+                <div class="rounded-xl border bg-white p-6 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 font-semibold">3</div>
+                        <div>
+                            <h2 class="font-semibold">Verifikasi Data</h2>
+                            <p class="text-sm text-gray-500">Lengkapi dokumen untuk proses administrasi.</p>
+                        </div>
+                    </div>
+                    @if($verification)
+                        <p class="text-sm text-gray-800">Status Verifikasi: <strong>{{ ucfirst($verification->status) }}</strong></p>
+                        @if($verification->status === 'pending')
+                            <p class="mt-2 text-sm text-gray-600">Dokumen Anda sedang ditinjau oleh admin.</p>
+                        @elseif($verification->status === 'approved')
+                            <p class="mt-2 text-sm text-green-700">Verifikasi selesai. Anda telah disetujui.</p>
+                        @else
+                            <p class="mt-2 text-sm text-red-600">Verifikasi ditolak. Silakan perbaiki berkas.</p>
+                        @endif
+                        <div class="mt-4">
+                            <a href="{{ route('users.registration.verification') }}" class="inline-flex items-center rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Perbarui Verifikasi</a>
+                        </div>
+                    @else
+                        <a href="{{ route('users.registration.verification') }}" class="inline-flex items-center rounded bg-green-600 px-4 py-2 text-white hover:bg-green-700">Unggah Dokumen</a>
+                    @endif
+                </div>
             @endif
         </div>
 
-    {{-- STEP 2 --}}
-<div class="step-card rounded-base border bg-white shadow-sm overflow-hidden">
+        @if($mahasiswa?->nim)
+            <div class="mt-8 rounded-xl border border-blue-200 bg-blue-50 p-6 shadow-sm">
+                <h2 class="text-xl font-semibold text-slate-900">Selamat! NIM Anda sudah tersedia.</h2>
+                <p class="mt-3 text-sm text-slate-700">Karena NIM sudah tercatat, Anda dapat langsung login ke halaman Maba.</p>
 
-    <div class="p-4 flex items-start gap-3 {{ $status['step2_completed'] ? 'opacity-50 pointer-events-none' : '' }}">
-        <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold {{ $status['step2_completed'] ? 'bg-green-100 text-green-600' : 'ring-2 ring-green-500' }}">2</div>
-        <div class="flex-1">
-            <h3 class="font-semibold">Ujian</h3>
-            <p class="text-sm text-neutral-500">harap diikuti dengan baik.</p>
-        </div>
-        <div class="flex items-center gap-2">
-            @if($status['step1_completed'])
-            <div class="px-4 py-2 border-b bg-neutral-50">
-    <p class="text-sm font-medium text-neutral-600">Nomor Ujian : {{ $noUjian }}</p>
-</div>
-                <a href="{{ route('users.ujian.login') }}" class="bg-green-600 text-white px-3 py-1 rounded text-sm">Jalankan</a>
-            @else
-                <span class="text-red-600 text-sm p-3">Terkunci</span>
-            @endif
-        </div>
-    </div>
-</div>
-
-
-    {{-- STEP 3 --}}
-    <div class="step-card p-4 rounded-base border bg-white shadow-sm flex items-start gap-3 cursor-pointer opacity-50 pointer-events-none" data-step="2" data-state="pending">
-        <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold border">3</div>
-        <div class="flex-1">
-        <h3 class="font-semibold">Selesai</h3>
-        <p class="text-sm text-neutral-500">Langkah final.</p>
-        </div>
-        <div class="flex items-center gap-2">
-        <button class="start-btn hidden bg-green-600 text-white px-3 py-1 rounded text-sm">Jalankan</button>
-        <span class="status text-sm text-neutral-500"></span>
-        </div>
-    </div>
+                <div class="mt-6 space-y-3 text-sm text-slate-700">
+                    <div class="rounded-lg bg-white p-4 shadow-sm">
+                        <p class="font-medium text-slate-900">NIM</p>
+                        <strong>{{ $mahasiswa->nim }}</strong>
+                        <p></p>
+                    </div>
+                    <div class="rounded-lg bg-white p-4 shadow-sm">
+                        <p class="font-medium text-slate-900">Email</p>
+                        <p>{{ auth()->user()->email }}</p>
+                    </div>
+                    <div class="rounded-lg bg-white p-4 shadow-sm">
+                        <p class="font-medium text-slate-900">Password</p>
+                        <p>Gunakan password yang Anda buat saat mendaftar.</p>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <a href="{{ route('maba.login') }}" class="inline-flex items-center rounded bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">Login ke Halaman Maba</a>
+                </div>
+            </div>
+        @endif
     </div>
 @endsection
